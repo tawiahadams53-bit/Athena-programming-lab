@@ -1124,6 +1124,123 @@ header {
     border-bottom: none;
 }
 
+
+/* ATHENA moving prompt glow */
+.composer {
+    position: relative;
+    isolation: isolate;
+}
+
+.composer::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        transparent 220deg,
+        #00d9ff 280deg,
+        #7c3aed 320deg,
+        transparent 360deg
+    );
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+    z-index: -1;
+    animation: athena-glow-spin 4s linear infinite;
+}
+
+@keyframes athena-glow-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .composer::before {
+        animation: none;
+    }
+}
+
+
+/* ATHENA prompt glow correction */
+@property --athena-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.composer::before {
+    inset: 0;
+    background: conic-gradient(
+        from var(--athena-angle),
+        transparent 0deg,
+        transparent 220deg,
+        #00d9ff 280deg,
+        #7c3aed 320deg,
+        transparent 360deg
+    );
+    transform: none;
+    animation: athena-angle 4s linear infinite;
+}
+
+@keyframes athena-angle {
+    to {
+        --athena-angle: 360deg;
+    }
+}
+
+
+/* ATHENA purple orbit animation */
+.athena-orbit {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    margin: 12px 0;
+    animation: athena-orbit-spin 2.4s linear infinite;
+}
+
+.orbit-dot {
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: #a855f7;
+    box-shadow: 0 0 12px #a855f7aa;
+    top: 50%;
+    left: 50%;
+    margin: -6.5px;
+}
+
+.dot-one {
+    transform: translateY(-17px);
+}
+
+.dot-two {
+    transform: rotate(120deg) translateY(-17px);
+}
+
+.dot-three {
+    transform: rotate(240deg) translateY(-17px);
+}
+
+@keyframes athena-orbit-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .athena-orbit {
+        animation: none;
+    }
+}
+
 </style>
 </head>
 <body>
@@ -1152,9 +1269,7 @@ header {
 <strong><span class="mobile-brand">◉ ATHENA · </span><span id="heading">AI Assistant</span></strong>
 <div class="header-actions">
 <small>Programming companion</small>
-<a class="header-contact"
-   href="https://github.com/tawiahadams53-bit/ATHENA-Android-App/releases/download/V1.0.0/app-debug.4.apk"
-   download="ATHENA.apk">⬇ Download APK</a>
+
 <button class="header-contact" type="button" onclick="window.location.href='./ad.html'">🖋️💫 Contact</button>
 </div>
 </header>
@@ -1628,7 +1743,13 @@ async function send(text) {
 
     const waiting = document.createElement("div");
     waiting.className = "message bot";
-    waiting.textContent = "ATHENA is thinking...";
+    waiting.innerHTML = `
+        <div class="athena-orbit" role="status" aria-label="ATHENA is thinking">
+            <span class="orbit-dot dot-one"></span>
+            <span class="orbit-dot dot-two"></span>
+            <span class="orbit-dot dot-three"></span>
+        </div>
+    `;
     messages.appendChild(waiting);
     messages.scrollTop = messages.scrollHeight;
 
