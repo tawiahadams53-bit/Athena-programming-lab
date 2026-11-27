@@ -1196,42 +1196,29 @@ header {
 }
 
 
-/* ATHENA purple orbit animation */
+/* ATHENA purple pulse animation */
 .athena-orbit {
-    position: relative;
-    width: 30px;
-    height: 30px;
-    margin: 8px 0;
-    animation: athena-orbit-spin 2.4s linear infinite;
-}
-
-.orbit-dot {
-    position: absolute;
-    width: 8px;
-    height: 8px;
+    width: 13px;
+    height: 13px;
+    margin: 12px 4px;
     border-radius: 50%;
     background: #a855f7;
-    box-shadow: 0 0 12px #a855f7aa;
-    top: 50%;
-    left: 50%;
-    margin: -4px;
+    box-shadow: 0 0 10px #a855f7,
+                0 0 22px #9333ea88;
+    animation: athena-pulse 1.3s ease-in-out infinite;
 }
 
-.dot-one {
-    transform: translateY(-10px);
-}
-
-.dot-two {
-    transform: rotate(120deg) translateY(-10px);
-}
-
-.dot-three {
-    transform: rotate(240deg) translateY(-10px);
-}
-
-@keyframes athena-orbit-spin {
-    to {
-        transform: rotate(360deg);
+@keyframes athena-pulse {
+    0%, 100% {
+        transform: scale(0.8);
+        opacity: 0.65;
+        box-shadow: 0 0 6px #a855f7;
+    }
+    50% {
+        transform: scale(1.25);
+        opacity: 1;
+        box-shadow: 0 0 12px #a855f7,
+                    0 0 25px #9333eaaa;
     }
 }
 
@@ -1239,6 +1226,12 @@ header {
     .athena-orbit {
         animation: none;
     }
+}
+
+
+/* Remove blue tap highlight on mobile */
+* {
+    -webkit-tap-highlight-color: transparent;
 }
 
 </style>
@@ -1745,9 +1738,7 @@ async function send(text) {
     waiting.className = "message bot";
     waiting.innerHTML = `
         <div class="athena-orbit" role="status" aria-label="ATHENA is thinking">
-            <span class="orbit-dot dot-one"></span>
-            <span class="orbit-dot dot-two"></span>
-            <span class="orbit-dot dot-three"></span>
+
         </div>
     `;
     messages.appendChild(waiting);
