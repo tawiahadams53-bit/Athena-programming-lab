@@ -1789,8 +1789,9 @@ async function send(text) {
     } finally {
         sendButton.disabled = false;
         attachButton.disabled = false;
-        question.focus();
         messages.scrollTop = messages.scrollHeight;
+        // Keep the chat input ready for the next message.
+        question.focus({ preventScroll: true });
     }
 }
 
