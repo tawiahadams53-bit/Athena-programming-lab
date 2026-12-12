@@ -1724,6 +1724,9 @@ async function send(text) {
     openView("chat");
     welcome.style.display = "none";
 
+    // Keep the chat composer as the active input.
+    question.focus({ preventScroll: true });
+
     addMessage(
         imageToSend ? "📷 Image attached\n" + text : text,
         "user"
